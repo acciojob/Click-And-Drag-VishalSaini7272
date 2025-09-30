@@ -36,6 +36,7 @@
 
 <script>
 //Your code goes here 
+	const container = document.getElementById("container"); const cubes = document.querySelectorAll(".item"); // Position items initially in grid formation cubes.forEach((cube, i) => { cube.style.position = "absolute"; const col = i % 5; const row = Math.floor(i / 5); cube.style.left = col * 210 + 10 + "px"; // 200px item + 10px gap cube.style.top = row * 210 + 10 + "px"; }); let selectedCube = null; let offsetX = 0, offsetY = 0; cubes.forEach(cube => { cube.addEventListener("mousedown", (e) => { selectedCube = cube; const rect = cube.getBoundingClientRect(); const containerRect = container.getBoundingClientRect(); offsetX = e.clientX - rect.left; offsetY = e.clientY - rect.top; cube.style.zIndex = 1000; }); }); document.addEventListener("mousemove", (e) => { if (!selectedCube) return; const containerRect = container.getBoundingClientRect(); const cubeRect = selectedCube.getBoundingClientRect(); let newLeft = e.clientX - containerRect.left - offsetX; let newTop = e.clientY - containerRect.top - offsetY; // Boundaries newLeft = Math.max(0, Math.min(newLeft, containerRect.width - cubeRect.width)); newTop = Math.max(0, Math.min(newTop, containerRect.height - cubeRect.height)); selectedCube.style.left = newLeft + "px"; selectedCube.style.top = newTop + "px"; }); document.addEventListener("mouseup", () => { if (selectedCube) { selectedCube.style.zIndex = 1; selectedCube = null; } });
 </script>
 
   </body>
